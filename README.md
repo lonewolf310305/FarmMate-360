@@ -1,6 +1,10 @@
 # FarmMate_360
 FarmMate 360 – Smart Crop Decision Support System
 
+## Live Demo
+
+https://farmmate-360-swa8.onrender.com/
+
 ## Run locally
 
 ```bash
@@ -25,13 +29,22 @@ python train_irrigation.py
 
 - `OPENWEATHER_API_KEY`: OpenWeather API key used for live temperature and humidity.
 
-## Deploy with GitHub and Render
+## Deploy with GitHub and Render Web Service
 
-1. Push this project to a GitHub repository.
-2. Create a new Render Blueprint and select the repository.
-3. Render will detect `render.yaml`.
-4. Set `OPENWEATHER_API_KEY` in the Render dashboard if live weather data is needed.
-5. Render will deploy the Flask application and provide a public HTTPS URL.
+1. Push this project to GitHub.
+2. In Render, select **New > Web Service**.
+3. Connect the GitHub repository.
+4. Configure the service:
+
+   - **Runtime:** Python
+   - **Root Directory:** `backend`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `gunicorn app:app --bind 0.0.0.0:$PORT`
+   - **Health Check Path:** `/health`
+
+5. Add `OPENWEATHER_API_KEY` under **Environment** if live weather data is needed.
+6. Click **Deploy Web Service** and use the generated HTTPS URL.
+
 Overview
 
 FarmMate 360 is a data-driven decision support system designed to help farmers select the most suitable crops based on soil conditions, weather parameters, and seasonal factors.
