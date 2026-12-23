@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: farmmate-360
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.11
+      - key: OPENWEATHER_API_KEY
+        sync: false

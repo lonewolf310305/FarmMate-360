@@ -174,6 +174,10 @@ def calculate_water(crop, temp, humidity, rainfall, soil_moisture, area, flow):
 def home():
     return render_template('index.html')
 
+@app.route('/health')
+def health():
+    return jsonify({"status": "ok"})
+
 @app.route('/crop')
 def crop_page():
     return render_template('crop.html')

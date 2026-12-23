@@ -24,6 +24,14 @@ python train_irrigation.py
 ## Environment variables
 
 - `OPENWEATHER_API_KEY`: OpenWeather API key used for live temperature and humidity.
+
+## Deploy with GitHub and Render
+
+1. Push this project to a GitHub repository.
+2. Create a new Render Blueprint and select the repository.
+3. Render will detect `render.yaml`.
+4. Set `OPENWEATHER_API_KEY` in the Render dashboard if live weather data is needed.
+5. Render will deploy the Flask application and provide a public HTTPS URL.
 Overview
 
 FarmMate 360 is a data-driven decision support system designed to help farmers select the most suitable crops based on soil conditions, weather parameters, and seasonal factors.
